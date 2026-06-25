@@ -114,7 +114,6 @@
       .console-grid span { color: rgba(255,255,255,0.62); font-size: 12px; font-weight: 700; }
       .console-grid strong { margin-top: 8px; font-size: 22px; }
 
-      /* Logos + rest of page */
       .logos-band { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: var(--line); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
       .logos-band span { display: grid; min-height: 84px; place-items: center; padding: 12px; background: rgba(255,255,255,0.54); color: #4a515c; font-size: 13px; font-weight: 800; text-align: center; text-transform: uppercase; }
       .section { padding: 94px clamp(18px, 5vw, 72px); }
@@ -181,7 +180,6 @@
       label { display: grid; gap: 8px; color: #39414b; font-size: 13px; font-weight: 800; }
       input, select { width: 100%; min-height: 46px; padding: 0 12px; color: var(--ink); background: #f8f8f5; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
 
-      /* ===== FOOTER ===== */
       .site-footer {
         background: var(--ink);
         color: rgba(255,255,255,0.8);
@@ -327,6 +325,18 @@
         .footer-bottom { flex-direction: column; text-align: center; }
         .footer-tagline { max-width: 100%; }
       }
+
+      .crud-badge {
+        display: inline-block;
+        background: rgba(15,118,110,0.15);
+        color: var(--green);
+        padding: 2px 10px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        margin-left: 6px;
+      }
     </style>
   </head>
   <body>
@@ -334,7 +344,7 @@
     <header class="site-header">
       <a class="brand" href="#top" aria-label="MacSoft home">
         <span class="brand-mark">
-          <img src="MacSoft_logo.png" alt="MacSoft Logo" onerror="this.style.display='none';this.parentElement.querySelector('.brand-mark-text').style.display='flex';" />
+          <img src="MacSoft_logo.jpeg" alt="MacSoft Logo" onerror="this.style.display='none';this.parentElement.querySelector('.brand-mark-text').style.display='flex';" />
           <span class="brand-mark-text" style="display:none;">MS</span>
         </span>
         <span class="brand-copy">
@@ -362,16 +372,16 @@
         </div>
         <div class="hero-content">
           <p class="eyebrow">MacSoft introduces the next AI agent for AutoCount</p>
-          <h1>Luxury-grade automation for everyday SME accounting.</h1>
-          <p class="hero-lead">A smarter AI agent designed for Malaysian small and medium enterprises using AutoCount. Scan receipts, invoices, bills, and claims; the agent reads the data, checks the numbers, and prepares the finance entry automatically.</p>
+          <h1>Full CRUD automation for SME accounting.</h1>
+          <p class="hero-lead">A powerful AI agent designed for Malaysian SMEs using AutoCount. Simply screenshot or upload an invoice — the agent reads the content and automatically creates, updates, or deletes records in your AutoCount database. Debtors, creditors, invoices, credit notes, and stock — full read, write, and delete capabilities.</p>
           <div class="hero-actions">
             <a class="button primary" href="#workflow">See how it works</a>
             <a class="button secondary" href="#improvements">What improved</a>
           </div>
           <div class="hero-metrics" aria-label="Product highlights">
-            <div><strong>24/7</strong><span>finance assistant</span></div>
-            <div><strong>5x</strong><span>faster data lookup</span></div>
-            <div><strong>RM</strong><span>cashflow aware</span></div>
+            <div><strong>24/7</strong><span>database assistant</span></div>
+            <div><strong>5x</strong><span>faster data entry</span></div>
+            <div><strong>CRUD</strong><span>read • write • delete</span></div>
           </div>
         </div>
 
@@ -383,34 +393,34 @@
           </div>
           <div class="assistant-card">
             <span class="assistant-label">Scan to AutoCount</span>
-            <p id="demoQuestion">I scanned 38 receipts. Can you prepare the expenses for review?</p>
+            <p id="demoQuestion">I scanned an invoice screenshot. Can you create this debtor invoice in AutoCount?</p>
           </div>
           <div class="agent-response">
             <div class="response-line"></div>
             <div class="response-line short"></div>
-            <p id="demoAnswer">I extracted merchant names, dates, SST, totals, and payment methods. The expenses are grouped by category and ready for approval before posting into AutoCount.</p>
+            <p id="demoAnswer">✅ Invoice #INV-2026-0421 created for debtor ABC Trading. Amount: RM 3,240.00. Credit term: 30 days. Posted to AutoCount database successfully.</p>
           </div>
 
           <div class="console-grid">
-            <div><span>Receivables</span><strong>RM 186.4k</strong></div>
-            <div><span>Stock Risk</span><strong>8 SKUs</strong></div>
-            <div><span>Tasks Done</span><strong>142</strong></div>
+            <div><span>Debtors</span><strong>186</strong></div>
+            <div><span>Creditors</span><strong>94</strong></div>
+            <div><span>Today's Ops</span><strong>142</strong></div>
             <div><span>Accuracy</span><strong>99.2%</strong></div>
           </div>
         </aside>
       </section>
 
       <section class="logos-band" aria-label="Business areas supported">
-        <span>Accounting</span><span>Inventory</span><span>Sales</span>
-        <span>Purchasing</span><span>Payroll</span><span>Management Reports</span>
+        <span>Debtors</span><span>Creditors</span><span>Invoices</span>
+        <span>Credit Notes</span><span>Stock</span><span>Full CRUD</span>
       </section>
 
       <!-- ===== INTRO SECTION WITH REAL-TIME PULSE ===== -->
       <section class="section intro-section">
         <div class="section-copy">
           <p class="eyebrow">Built for MacSoft customers</p>
-          <h2>An AI teammate that understands AutoCount, not a generic chatbot.</h2>
-          <p>The new MacSoft AI Agent helps owners, accountants, and operation teams ask business questions in normal language, scan receipts and invoices, complete AutoCount finance tasks faster, and spot issues before they become expensive.</p>
+          <h2>An AI teammate that reads, writes, and deletes directly in AutoCount.</h2>
+          <p>The MacSoft AI Agent helps owners, accountants, and operation teams manage their AutoCount database through simple natural language. Screenshot an invoice — the agent reads it and creates the debtor invoice automatically. Need to update a creditor record? Just ask. Want to delete a duplicate entry? The agent handles it with proper audit controls.</p>
         </div>
         <div class="insight-panel" id="pulsePanel">
           <div class="panel-header">
@@ -440,12 +450,12 @@
         </div>
         <div class="calculator-card" aria-label="SME value calculator">
           <label class="range-field">
-            <span>Receipts, bills, and claims per month</span>
+            <span>Documents processed per month</span>
             <output id="receiptOutput">380</output>
             <input id="receiptSlider" type="range" min="50" max="2000" value="380" step="10" />
           </label>
           <label class="range-field">
-            <span>Minutes spent per document today</span>
+            <span>Minutes saved per document today</span>
             <output id="minuteOutput">4</output>
             <input id="minuteSlider" type="range" min="1" max="12" value="4" step="1" />
           </label>
@@ -468,41 +478,41 @@
       <section class="section workflow" id="workflow">
         <div class="section-heading">
           <p class="eyebrow">Teach your team in minutes</p>
-          <h2>How scan-to-AutoCount finance automation works</h2>
+          <h2>How AI-powered CRUD works with AutoCount</h2>
         </div>
         <div class="steps">
-          <article class="step-card active" data-step="0"><span>01</span><h3>Scan or upload documents</h3><p>Users scan receipts, supplier invoices, bills, claims, or statements from phone, scanner, email, or shared folders.</p></article>
-          <article class="step-card" data-step="1"><span>02</span><h3>AI reads the finance data</h3><p>It extracts supplier, date, invoice number, SST, total amount, category, project, and payment method.</p></article>
-          <article class="step-card" data-step="2"><span>03</span><h3>Check and match records</h3><p>The agent checks duplicates, matches suppliers, suggests account codes, and flags unclear or unusual amounts.</p></article>
-          <article class="step-card" data-step="3"><span>04</span><h3>Approve before posting</h3><p>Finance users review the prepared entry before it is posted into AutoCount, keeping control and audit history.</p></article>
+          <article class="step-card active" data-step="0"><span>01</span><h3>Snapshot or upload</h3><p>Users screenshot an invoice, credit note, or receipt — or upload any document image or PDF. The agent instantly reads the content.</p></article>
+          <article class="step-card" data-step="1"><span>02</span><h3>AI reads the document</h3><p>It extracts debtor/creditor name, invoice number, date, amount, tax, items, and payment terms from the image or PDF.</p></article>
+          <article class="step-card" data-step="2"><span>03</span><h3>Execute database operation</h3><p>The agent creates new records, updates existing ones, or deletes duplicates — all directly in your AutoCount database with full audit tracking.</p></article>
+          <article class="step-card" data-step="3"><span>04</span><h3>Review & confirm</h3><p>Users review the changes before final confirmation. Every operation is logged for complete accountability and audit trail.</p></article>
         </div>
         <div class="workflow-stage">
           <div class="workflow-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="workflow-output">
             <span id="stepLabel">Step 01</span>
-            <h3 id="stepTitle">Scan or upload documents</h3>
-            <p id="stepText">Upload a receipt photo, PDF invoice, or scanned bill. The agent begins reading the document immediately and prepares the data for AutoCount.</p>
+            <h3 id="stepTitle">Snapshot or upload</h3>
+            <p id="stepText">Take a screenshot of an invoice, credit note, or receipt. The agent reads the document instantly and prepares the data operation for AutoCount.</p>
           </div>
         </div>
       </section>
 
       <section class="section improvements" id="improvements">
         <div class="section-heading">
-          <p class="eyebrow">Similar spirit, stronger SME execution</p>
-          <h2>What MacSoft improves from the previous agent concept</h2>
+          <p class="eyebrow">Full CRUD — direct AutoCount database access</p>
+          <h2>What MacSoft AI Agent does with your AutoCount data</h2>
         </div>
         <div class="comparison">
           <div class="compare-col muted"><h3>Previous AI Agent</h3><ul>
-            <li>Good conversation, limited receipt and accounting workflow depth</li>
-            <li>General answers that still require manual data entry</li>
-            <li>Less visibility into approval and audit trails</li>
-            <li>Reactive support after the user asks</li>
+            <li>Conversational only — no database operations</li>
+            <li>Manual data entry still required</li>
+            <li>No direct integration with AutoCount</li>
+            <li>Reactive support without automation</li>
           </ul></div>
           <div class="compare-col premium"><h3>MacSoft AI Agent</h3><ul>
-            <li>Scan receipts and invoices, then prepare AutoCount entries automatically</li>
-            <li>Extracts numbers with source context before users approve posting</li>
-            <li>Approval gates, permission control, and clean activity history</li>
-            <li>Proactive alerts for cashflow, overdue payment, and inventory risk</li>
+            <li><strong>CREATE</strong> — Auto-create debtor invoices, creditor bills, and stock entries</li>
+            <li><strong>READ</strong> — Query and retrieve any AutoCount data using natural language</li>
+            <li><strong>UPDATE</strong> — Modify existing debtor, creditor, and stock records instantly</li>
+            <li><strong>DELETE</strong> — Remove duplicate or incorrect entries with full audit control</li>
           </ul></div>
         </div>
       </section>
@@ -520,8 +530,8 @@
         </div>
         <div class="tab-panel" id="tabPanel">
           <h3>Finance team</h3>
-          <p>Auto-detect overdue invoices, draft payment reminders, explain cashflow movement, and prepare monthly closing checklists.</p>
-          <div class="task-list"><span>Debtor aging summary</span><span>Payment reminder drafts</span><span>Expense anomaly checks</span></div>
+          <p>Screenshot an invoice — the agent creates the debtor invoice in AutoCount. Need to update a creditor record? Just ask. Delete duplicate entries with one command. Full read, write, and delete access with approval controls.</p>
+          <div class="task-list"><span>Create debtor invoices</span><span>Update creditor records</span><span>Delete duplicates</span></div>
         </div>
       </section>
 
@@ -531,10 +541,10 @@
           <h2>Designed for speed, trust, and daily business confidence</h2>
         </div>
         <div class="feature-grid">
-          <article class="feature-card"><span class="feature-icon">01</span><h3>AutoCount command center</h3><p>Search invoices, customers, suppliers, inventory, and reports through one elegant assistant interface.</p></article>
-          <article class="feature-card"><span class="feature-icon">02</span><h3>Document intelligence</h3><p>Read purchase orders, invoices, receipts, and statements, then extract the fields needed for AutoCount entry.</p></article>
-          <article class="feature-card"><span class="feature-icon">03</span><h3>Proactive business alerts</h3><p>Warn users about overdue accounts, stock shortage, margin drops, unusual expenses, and tax deadlines.</p></article>
-          <article class="feature-card"><span class="feature-icon">04</span><h3>Approval-first automation</h3><p>Every sensitive action can require human confirmation, preserving control while reducing repetitive work.</p></article>
+          <article class="feature-card"><span class="feature-icon">01</span><h3>Full CRUD operations <span class="crud-badge">CREATE • READ • UPDATE • DELETE</span></h3><p>Create debtor invoices, update creditor records, delete duplicates — all through simple natural language commands.</p></article>
+          <article class="feature-card"><span class="feature-icon">02</span><h3>Image intelligence</h3><p>Read invoices, credit notes, receipts, and statements directly from screenshots or uploaded images. Extract all fields needed for AutoCount.</p></article>
+          <article class="feature-card"><span class="feature-icon">03</span><h3>Proactive business alerts</h3><p>Warn users about overdue accounts, stock shortage, margin drops, and unusual expenses. The agent monitors your AutoCount data continuously.</p></article>
+          <article class="feature-card"><span class="feature-icon">04</span><h3>Audit-first automation</h3><p>Every CREATE, UPDATE, and DELETE operation is logged with user identity and timestamp. Complete audit trail for compliance.</p></article>
           <article class="feature-card"><span class="feature-icon">05</span><h3>Multilingual support</h3><p>Support English, Bahasa Malaysia, and Chinese prompts for teams that work across languages.</p></article>
           <article class="feature-card"><span class="feature-icon">06</span><h3>Executive reporting</h3><p>Turn AutoCount data into clear daily, weekly, and monthly reports for owners and managers.</p></article>
         </div>
@@ -566,7 +576,7 @@
         <div>
           <div class="footer-brand">
             <span class="brand-mark">
-              <img src="MacSoft_logo.png" alt="MacSoft Logo" onerror="this.style.display='none';this.parentElement.querySelector('.brand-mark-text').style.display='flex';" />
+              <img src="MacSoft_logo.jpeg" alt="MacSoft Logo" onerror="this.style.display='none';this.parentElement.querySelector('.brand-mark-text').style.display='flex';" />
               <span class="brand-mark-text" style="display:none;">MS</span>
             </span>
             <span class="footer-brand-text">
@@ -575,7 +585,7 @@
             </span>
           </div>
           <p class="footer-tagline">
-            Providing modern optical automatic count, integrated contractor compare dashboards, and secure spreadsheet data synchronization services for <strong>Malaysian commercial accounts</strong>.
+            Providing modern AI-powered CRUD operations for AutoCount — create, read, update, and delete debtor, creditor, invoice, credit note, and stock records directly through natural language commands.
           </p>
         </div>
 
@@ -583,7 +593,7 @@
           <div class="footer-heading">📍 Registered Office</div>
           <div class="footer-address">
             <span class="addr-icon">🏢</span>
-            <strong>GPIS SOLUTIONS</strong><br />
+            <strong>MACSOFT SDN. BHD.</strong><br />
             NO.67A, JALAN PULAI 21,<br />
             TAMAN PULAI UTAMA,<br />
             81300 SKUDAI, JOHOR, Malaysia
@@ -605,7 +615,7 @@
 
       <div class="footer-bottom">
         <span>
-          © 2026 <strong>GPIS SOLUTIONS</strong>. All rights reserved.
+          © 2026 <strong>MACSOFT SDN. BHD.</strong>. All rights reserved.
         </span>
       </div>
     </footer>
@@ -613,11 +623,11 @@
     <script>
       // ===== DEMO ROTATION =====
       const demoItems = [
-        { question: "I scanned 38 receipts. Can you prepare the expenses for review?", answer: "I extracted merchant names, dates, SST, totals, and payment methods. The expenses are grouped by category and ready for approval before posting into AutoCount." },
-        { question: "This supplier invoice is a PDF. Can you check and create the entry?", answer: "The invoice total is RM7,840 with SST included. I matched the supplier, suggested the purchase account code, and flagged one line item for review." },
-        { question: "Which receipts are missing tax details this month?", answer: "I found 9 receipts without SST registration numbers and 3 duplicate uploads. I grouped them for the finance team before month-end closing." },
-        { question: "Can you summarise last month's spending by department?", answer: "I've prepared a breakdown: Operations 42%, Sales 28%, Admin 18%, R&D 12%. Total RM186.4k with 4 suppliers flagged for review." },
-        { question: "This purchase order seems high. Can you cross-check with market rates?", answer: "Compared to last 3 months, this supplier is 8% above average for similar SKUs. I've flagged for negotiation and attached a price comparison." },
+        { question: "I scanned an invoice screenshot. Can you create this debtor invoice in AutoCount?", answer: "✅ Invoice #INV-2026-0421 created for debtor ABC Trading. Amount: RM 3,240.00. Credit term: 30 days. Posted to AutoCount successfully." },
+        { question: "I need to update this creditor record with the new bank account.", answer: "✅ Creditor 'Tech Supplies Sdn Bhd' updated. Bank account changed to 1234-5678-9012. Changes logged with timestamp." },
+        { question: "Can you find all overdue invoices for customer XYZ?", answer: "📋 Found 3 overdue invoices totaling RM 14,780.00. Customer XYZ has exceeded credit limit by RM 2,340.00." },
+        { question: "Delete the duplicate invoice #INV-2026-0401 that I uploaded twice.", answer: "🗑️ Duplicate invoice #INV-2026-0401 deleted. Original record retained. Deletion logged for audit purposes." },
+        { question: "Create a credit note for the returned items from customer ABC.", answer: "✅ Credit note #CN-2026-0018 created for customer ABC. Amount: RM 850.00. Linked to original invoice #INV-2026-0392." },
       ];
       let demoIndex = 0;
       const questionEl = document.getElementById("demoQuestion");
@@ -655,10 +665,10 @@
 
       // ===== WORKFLOW STEPS =====
       const workflowSteps = [
-        { label:"Step 01", title:"Scan or upload documents", text:"Upload a receipt photo, PDF invoice, or scanned bill. The agent begins reading the document immediately and prepares the data for AutoCount." },
-        { label:"Step 02", title:"AI reads the finance data", text:"It extracts supplier, date, invoice number, SST, total amount, category, project, and payment method from the document." },
-        { label:"Step 03", title:"Check and match records", text:"The agent checks duplicates, matches suppliers, suggests account codes, and flags unclear or unusual amounts." },
-        { label:"Step 04", title:"Approve before posting", text:"Finance users review the prepared entry before it is posted into AutoCount, keeping control and audit history." },
+        { label:"Step 01", title:"Snapshot or upload", text:"Take a screenshot of an invoice, credit note, or receipt. The agent reads the document instantly and prepares the data operation for AutoCount." },
+        { label:"Step 02", title:"AI reads the document", text:"It extracts debtor/creditor name, invoice number, date, amount, tax, items, and payment terms from the image or PDF." },
+        { label:"Step 03", title:"Execute database operation", text:"The agent creates new records, updates existing ones, or deletes duplicates — all directly in your AutoCount database with full audit tracking." },
+        { label:"Step 04", title:"Review & confirm", text:"Users review the changes before final confirmation. Every operation is logged for complete accountability and audit trail." },
       ];
       document.querySelectorAll(".step-card").forEach(card => {
         card.addEventListener("click", () => {
@@ -673,8 +683,8 @@
 
       // ===== USE CASE TABS =====
       const useCases = {
-        finance: { title:"Finance team", text:"Scan receipts, read supplier invoices, prepare expense entries, detect duplicates, explain cashflow movement, and support monthly closing.", tasks:["Receipt auto-entry","Supplier invoice checking","Expense anomaly checks"] },
-        inventory: { title:"Inventory team", text:"Monitor fast-moving products, identify dead stock, suggest reorder timing, and connect stock risk with sales demand.", tasks:["Reorder suggestions","Dead stock review","Supplier price comparison"] },
+        finance: { title:"Finance team", text:"Screenshot an invoice — the agent creates the debtor invoice in AutoCount. Need to update a creditor record? Just ask. Delete duplicate entries with one command. Full read, write, and delete access with approval controls.", tasks:["Create debtor invoices","Update creditor records","Delete duplicates"] },
+        inventory: { title:"Inventory team", text:"Monitor stock levels, create new stock items, update quantities, and delete obsolete records — all through natural language commands.", tasks:["Create stock items","Update stock levels","Delete obsolete items"] },
         sales: { title:"Sales team", text:"Summarize customer buying patterns, prepare quotation notes, and alert teams when credit limits or overdue balances need attention.", tasks:["Customer history brief","Quotation assistant","Credit risk warning"] },
         management: { title:"Management team", text:"Turn AutoCount data into clear business summaries so owners can see profit, cashflow, and operational risks at a glance.", tasks:["Daily owner briefing","Profit movement","Risk dashboard"] },
       };
@@ -698,7 +708,6 @@
       const pulseSupplier = document.getElementById("pulseSupplier").querySelector("strong");
       const pulseInventory = document.getElementById("pulseInventory").querySelector("strong");
 
-      // Status options
       const cashStatuses = [
         { label: "High", class: "high" },
         { label: "Medium", class: "medium" },
@@ -716,34 +725,25 @@
       ];
 
       function updateClockAndPulse() {
-        // Update time
         const now = new Date();
         const hours = String(now.getHours()).padStart(2, '0');
         const minutes = String(now.getMinutes()).padStart(2, '0');
         pulseTime.textContent = `${hours}:${minutes}`;
 
-        // Update pulse statuses randomly
         const cash = cashStatuses[Math.floor(Math.random() * cashStatuses.length)];
         const supplier = supplierStatuses[Math.floor(Math.random() * supplierStatuses.length)];
         const inventory = inventoryStatuses[Math.floor(Math.random() * inventoryStatuses.length)];
 
         pulseCash.textContent = cash.label;
         pulseCash.className = "status-badge " + cash.class;
-
         pulseSupplier.textContent = supplier.label;
         pulseSupplier.className = "status-badge " + supplier.class;
-
         pulseInventory.textContent = inventory.label;
         pulseInventory.className = "status-badge " + inventory.class;
       }
 
-      // Initial update
       updateClockAndPulse();
-
-      // Update every 10 seconds (pulse changes) and every minute (time)
       setInterval(updateClockAndPulse, 10000);
-
-      // Also update time every minute to keep it precise
       setInterval(() => {
         const now = new Date();
         const hours = String(now.getHours()).padStart(2, '0');
