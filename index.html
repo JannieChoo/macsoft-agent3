@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MacSoft AI Agent for AutoCount</title>
+    <meta name="description" content="MacSoft introduces a premium AI agent for AutoCount, built for small and medium enterprises that need faster accounting, smarter operations, and confident business decisions." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --ink: #111318;
+        --muted: #626b78;
+        --line: rgba(17, 19, 24, 0.12);
+        --paper: #f7f6f1;
+        --white: #ffffff;
+        --green: #0f766e;
+        --teal: #13a7a2;
+        --gold: #c99a45;
+        --wine: #6d253c;
+        --charcoal: #22252b;
+        --shadow: 0 24px 70px rgba(17, 19, 24, 0.18);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; font-family: "Inter", Arial, sans-serif; color: var(--ink); background: var(--paper); }
+      a { color: inherit; text-decoration: none; }
+
+      .site-header {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+        display: flex; align-items: center; justify-content: space-between; gap: 24px;
+        padding: 18px clamp(18px, 5vw, 72px);
+        background: rgba(247, 246, 241, 0.82);
+        border-bottom: 1px solid rgba(17, 19, 24, 0.08);
+        backdrop-filter: blur(18px);
+      }
+      .brand { display: flex; align-items: center; gap: 12px; min-width: max-content; }
+      .brand-mark {
+        display: grid; width: 42px; height: 42px; place-items: center;
+        background: linear-gradient(135deg, var(--charcoal), var(--green) 58%, var(--gold));
+        border-radius: 8px; box-shadow: 0 12px 28px rgba(15, 118, 110, 0.28); overflow: hidden;
+      }
+      .brand-mark img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+      .brand-mark-text {
+        color: var(--white); font-weight: 800; font-size: 16px;
+        display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
+      }
+      .brand-copy { display: grid; line-height: 1.05; }
+      .brand-copy small { margin-top: 4px; color: var(--muted); font-size: 12px; font-weight: 600; }
+      .nav-links { display: flex; align-items: center; justify-content: center; gap: 24px; color: #3d434d; font-size: 14px; font-weight: 700; }
+      .nav-links a { padding: 8px 0; }
+      .nav-cta, .button {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 44px; padding: 0 18px; border: 1px solid transparent; border-radius: 6px; font-weight: 800; cursor: pointer;
+      }
+      .nav-cta, .button.primary { color: var(--white); background: var(--ink); box-shadow: 0 14px 34px rgba(17, 19, 24, 0.18); }
+      .button.secondary { color: var(--ink); background: rgba(255,255,255,0.72); border-color: var(--line); }
+
+      .hero {
+        position: relative; display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(360px, 0.74fr);
+        gap: clamp(28px, 5vw, 72px); min-height: 96vh;
+        padding: 146px clamp(18px, 5vw, 72px) 70px; overflow: hidden;
+        background:
+          linear-gradient(115deg, rgba(247,246,241,0.96), rgba(247,246,241,0.64)),
+          radial-gradient(circle at 78% 18%, rgba(19,167,162,0.26), transparent 34%),
+          radial-gradient(circle at 88% 78%, rgba(109,37,60,0.16), transparent 28%),
+          linear-gradient(135deg, #f7f6f1 0%, #ebeee8 45%, #faf9f5 100%);
+      }
+      .hero-bg { position: absolute; inset: 0; pointer-events: none; }
+      .data-stream { position: absolute; width: 34vw; height: 1px; background: linear-gradient(90deg, transparent, rgba(15,118,110,0.42), transparent); animation: stream 7s linear infinite; }
+      .stream-a { top: 25%; left: -12%; }
+      .stream-b { top: 51%; right: -10%; animation-delay: -2s; }
+      .stream-c { bottom: 18%; left: 20%; animation-delay: -4s; }
+      @keyframes stream { from { transform: translateX(-12vw); opacity: 0; } 25%, 70% { opacity: 1; } to { transform: translateX(42vw); opacity: 0; } }
+      .hero-content, .agent-console, .section { position: relative; z-index: 1; }
+      .hero-content { align-self: center; max-width: 760px; }
+      .eyebrow { margin: 0 0 16px; color: var(--green); font-size: 13px; font-weight: 800; text-transform: uppercase; }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 { max-width: 820px; margin-bottom: 24px; font-size: clamp(48px, 6vw, 88px); line-height: 0.96; }
+      h2 { margin-bottom: 18px; font-size: clamp(32px, 4vw, 58px); line-height: 1.02; }
+      h3 { margin-bottom: 10px; font-size: 21px; }
+      .hero-lead, .section-copy p, .cta-section p { max-width: 660px; color: #3f4650; font-size: 18px; line-height: 1.75; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 34px 0; }
+      .hero-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 620px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .hero-metrics div { padding: 20px 18px 20px 0; }
+      .hero-metrics strong { display: block; color: var(--wine); font-size: 28px; }
+      .hero-metrics span { color: var(--muted); font-size: 13px; font-weight: 700; text-transform: uppercase; }
+
+      .agent-console {
+        align-self: center; padding: 20px; color: var(--white);
+        background: linear-gradient(145deg, rgba(34,37,43,0.97), rgba(17,19,24,0.94)), radial-gradient(circle at top right, rgba(19,167,162,0.3), transparent 34%);
+        border: 1px solid rgba(255,255,255,0.16); border-radius: 8px; box-shadow: var(--shadow);
+      }
+      .console-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; color: rgba(255,255,255,0.72); font-size: 13px; font-weight: 800; }
+      .status-dot { width: 10px; height: 10px; margin-right: 8px; background: #42e3b4; border-radius: 50%; box-shadow: 0 0 18px #42e3b4; }
+      .icon-button { width: 36px; height: 36px; color: var(--white); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; cursor: pointer; }
+      .assistant-card {
+        min-height: 136px; padding: 22px;
+        background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+        border: 1px solid var(--line); border-radius: 8px;
+      }
+      .assistant-label { color: #9ee7dc; font-size: 12px; font-weight: 800; text-transform: uppercase; }
+      .assistant-card p { margin: 12px 0 0; font-size: 22px; font-weight: 800; line-height: 1.28; transition: opacity 0.18s; }
+      .agent-response { margin-top: 12px; padding: 20px; background: rgba(255,255,255,0.93); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
+      .response-line { width: 88%; height: 8px; margin-bottom: 10px; background: linear-gradient(90deg, var(--green), var(--gold)); border-radius: 99px; animation: thinking 2.8s ease-in-out infinite; }
+      .response-line.short { width: 56%; animation-delay: -1s; }
+      @keyframes thinking { 50% { opacity: 0.45; transform: scaleX(0.82); transform-origin: left; } }
+      .agent-response p { margin: 12px 0 0; color: #333941; line-height: 1.58; transition: opacity 0.18s; }
+      .console-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+      .console-grid div { padding: 16px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; }
+      .console-grid span, .console-grid strong { display: block; }
+      .console-grid span { color: rgba(255,255,255,0.62); font-size: 12px; font-weight: 700; }
+      .console-grid strong { margin-top: 8px; font-size: 22px; }
+
+      /* Logos + rest of page */
+      .logos-band { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: var(--line); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .logos-band span { display: grid; min-height: 84px; place-items: center; padding: 12px; background: rgba(255,255,255,0.54); color: #4a515c; font-size: 13px; font-weight: 800; text-align: center; text-transform: uppercase; }
+      .section { padding: 94px clamp(18px, 5vw, 72px); }
+      .intro-section, .calculator-section, .cta-section { display: grid; grid-template-columns: minmax(0,1fr) minmax(320px, 0.62fr); gap: clamp(24px, 5vw, 72px); align-items: center; }
+      .insight-panel, .contact-form { padding: 24px; background: rgba(255,255,255,0.76); box-shadow: 0 18px 44px rgba(17,19,24,0.08); border: 1px solid var(--line); border-radius: 8px; }
+      .panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; color: var(--muted); font-size: 13px; font-weight: 800; text-transform: uppercase; }
+      .pulse-row { display: flex; justify-content: space-between; gap: 18px; padding: 18px 0; border-top: 1px solid var(--line); }
+      .pulse-row span { color: var(--muted); }
+      .pulse-row strong { color: var(--wine); }
+      .calculator-section { position: relative; overflow: hidden; background: linear-gradient(120deg, rgba(247,246,241,0.98), rgba(255,255,255,0.74)), radial-gradient(circle at 72% 22%, rgba(19,167,162,0.14), transparent 28%), radial-gradient(circle at 84% 74%, rgba(201,154,69,0.12), transparent 30%); }
+      .calculator-section::before { content: ""; position: absolute; inset: 0; opacity: 0.36; background-image: linear-gradient(90deg, rgba(17,19,24,0.05) 1px, transparent 1px), linear-gradient(rgba(17,19,24,0.05) 1px, transparent 1px); background-size: 46px 46px; pointer-events: none; }
+      .calculator-copy, .calculator-card { position: relative; z-index: 1; }
+      .calculator-copy p:not(.eyebrow) { max-width: 640px; color: #68737a; font-size: 18px; line-height: 1.75; }
+      .calculator-card { padding: clamp(22px, 4vw, 36px); background: rgba(255,255,255,0.92); border: 1px solid rgba(17,19,24,0.08); border-radius: 8px; box-shadow: 0 28px 78px rgba(17,19,24,0.14); }
+      .range-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 18px; margin-bottom: 26px; color: #243036; }
+      .range-field span { font-size: 16px; }
+      .range-field output { min-width: 54px; color: var(--green); font-size: 16px; font-weight: 900; text-align: right; }
+      .range-field input { grid-column: 1 / -1; width: 100%; min-height: auto; padding: 0; accent-color: #4cc96b; background: transparent; border: 0; border-radius: 0; cursor: pointer; }
+      .value-result { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 12px; padding: 28px; color: var(--white); background: #092b29; border-radius: 8px; }
+      .value-result span { font-size: 16px; font-weight: 700; }
+      .value-result strong { font-size: clamp(40px, 5vw, 58px); line-height: 1; white-space: nowrap; }
+      .calculator-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+      .calculator-notes span { padding: 14px; color: #465158; background: #f7f6f1; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; font-weight: 800; }
+      .section-heading { max-width: 880px; margin-bottom: 34px; }
+      .workflow { background: #ffffff; }
+      .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+      .step-card { min-height: 218px; padding: 22px; background: #f7f6f1; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease; }
+      .step-card:hover, .step-card.active { transform: translateY(-4px); background: #ffffff; border-color: rgba(15,118,110,0.38); box-shadow: 0 18px 38px rgba(17,19,24,0.09); }
+      .step-card span { color: var(--gold); font-weight: 900; }
+      .step-card p, .feature-card p, .compare-col li, .tab-panel p { color: var(--muted); line-height: 1.62; }
+      .workflow-stage { position: relative; display: grid; min-height: 330px; place-items: center; margin-top: 24px; overflow: hidden; background: linear-gradient(135deg, rgba(15,118,110,0.1), rgba(201,154,69,0.08)), #f7f6f1; border: 1px solid var(--line); border-radius: 8px; }
+      .workflow-orbit { position: absolute; width: min(560px, 88vw); aspect-ratio: 1; border: 1px solid rgba(15,118,110,0.16); border-radius: 50%; animation: rotate 18s linear infinite; }
+      .workflow-orbit span { position: absolute; width: 12px; height: 12px; background: var(--green); border-radius: 50%; box-shadow: 0 0 18px rgba(15,118,110,0.65); }
+      .workflow-orbit span:nth-child(1) { top: 10%; left: 50%; }
+      .workflow-orbit span:nth-child(2) { right: 8%; top: 58%; background: var(--gold); }
+      .workflow-orbit span:nth-child(3) { left: 14%; bottom: 18%; background: var(--wine); }
+      @keyframes rotate { to { transform: rotate(360deg); } }
+      .workflow-output { position: relative; z-index: 1; width: min(560px, calc(100% - 32px)); padding: 28px; background: rgba(255,255,255,0.88); box-shadow: 0 22px 54px rgba(17,19,24,0.12); border: 1px solid var(--line); border-radius: 8px; }
+      .workflow-output span { color: var(--green); font-size: 12px; font-weight: 900; text-transform: uppercase; }
+      .workflow-output p { margin-bottom: 0; color: var(--muted); line-height: 1.7; }
+      .improvements { background: var(--ink); color: var(--white); }
+      .improvements .eyebrow { color: #9ee7dc; }
+      .comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .compare-col { padding: 28px; border: 1px solid rgba(255,255,255,0.13); border-radius: 8px; }
+      .compare-col.muted { background: rgba(255,255,255,0.06); }
+      .compare-col.premium { background: linear-gradient(135deg, rgba(15,118,110,0.32), rgba(201,154,69,0.16)), rgba(255,255,255,0.09); }
+      .compare-col ul { display: grid; gap: 12px; margin: 18px 0 0; padding-left: 20px; }
+      .compare-col li { color: rgba(255,255,255,0.74); }
+      .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+      .tab { min-height: 42px; padding: 0 16px; color: #3f4650; background: rgba(255,255,255,0.7); border: 1px solid var(--line); border-radius: 6px; font-weight: 800; cursor: pointer; }
+      .tab.active { color: var(--white); background: var(--green); }
+      .tab-panel { min-height: 250px; padding: 32px; background: rgba(255,255,255,0.82); box-shadow: 0 18px 48px rgba(17,19,24,0.08); border: 1px solid var(--line); border-radius: 8px; }
+      .task-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+      .task-list span { padding: 18px; background: #f7f6f1; border: 1px solid var(--line); border-radius: 8px; font-weight: 800; }
+      .feature-section { background: #ffffff; }
+      .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .feature-card { min-height: 252px; padding: 26px; background: #f7f6f1; border: 1px solid var(--line); border-radius: 8px; }
+      .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+      .reveal.is-visible { opacity: 1; transform: translateY(0); }
+      .feature-icon { display: grid; width: 44px; height: 44px; margin-bottom: 26px; place-items: center; color: var(--white); background: var(--green); border-radius: 8px; font-size: 20px; font-weight: 900; }
+      .cta-section { background: linear-gradient(135deg, rgba(17,19,24,0.92), rgba(15,118,110,0.86)), var(--ink); color: var(--white); }
+      .cta-section .eyebrow, .cta-section p { color: rgba(255,255,255,0.74); }
+      .contact-form { display: grid; gap: 14px; color: var(--ink); background: rgba(255,255,255,0.96); }
+      label { display: grid; gap: 8px; color: #39414b; font-size: 13px; font-weight: 800; }
+      input, select { width: 100%; min-height: 46px; padding: 0 12px; color: var(--ink); background: #f8f8f5; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+
+      /* ===== FOOTER ===== */
+      .site-footer {
+        background: var(--ink);
+        color: rgba(255,255,255,0.8);
+        padding: 48px clamp(18px, 5vw, 72px) 32px;
+        border-top: 2px solid rgba(15,118,110,0.3);
+      }
+      .footer-inner {
+        max-width: 1300px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.4fr 0.9fr 1fr;
+        gap: 40px;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      .footer-brand .brand-mark {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+      }
+      .footer-brand .brand-mark img {
+        border-radius: 10px;
+      }
+      .footer-brand-text {
+        font-weight: 800;
+        font-size: 20px;
+        color: white;
+        letter-spacing: -0.3px;
+      }
+      .footer-brand-text small {
+        display: block;
+        font-weight: 400;
+        font-size: 13px;
+        color: rgba(255,255,255,0.5);
+        margin-top: 2px;
+      }
+      .footer-tagline {
+        color: rgba(255,255,255,0.55);
+        font-size: 14px;
+        line-height: 1.6;
+        max-width: 340px;
+        margin-top: 4px;
+      }
+      .footer-tagline strong {
+        color: #9ee7dc;
+        font-weight: 600;
+      }
+      .footer-heading {
+        font-weight: 700;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: rgba(255,255,255,0.3);
+        margin-bottom: 16px;
+      }
+      .footer-address {
+        font-size: 14px;
+        line-height: 1.7;
+        color: rgba(255,255,255,0.6);
+      }
+      .footer-address strong {
+        color: rgba(255,255,255,0.8);
+        font-weight: 600;
+      }
+      .footer-address .addr-icon {
+        margin-right: 8px;
+        color: var(--teal);
+      }
+      .footer-links {
+        display: grid;
+        gap: 8px;
+      }
+      .footer-links a {
+        color: rgba(255,255,255,0.55);
+        font-size: 14px;
+        transition: color 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .footer-links a:hover {
+        color: #9ee7dc;
+      }
+      .footer-links a .arrow {
+        color: var(--teal);
+        font-size: 12px;
+      }
+      .footer-bottom {
+        max-width: 1300px;
+        margin: 32px auto 0;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255,255,255,0.06);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 13px;
+        color: rgba(255,255,255,0.35);
+      }
+      .footer-bottom strong {
+        color: rgba(255,255,255,0.6);
+        font-weight: 600;
+      }
+      .footer-social {
+        display: flex;
+        gap: 16px;
+      }
+      .footer-social a {
+        color: rgba(255,255,255,0.3);
+        transition: color 0.2s;
+        font-size: 16px;
+      }
+      .footer-social a:hover {
+        color: #9ee7dc;
+      }
+
+      @media (max-width: 980px) {
+        .nav-links { display: none; }
+        .hero, .intro-section, .calculator-section, .cta-section { grid-template-columns: 1fr; }
+        .agent-console { max-width: 640px; }
+        .logos-band, .steps, .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .comparison { grid-template-columns: 1fr; }
+        .footer-inner { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 640px) {
+        .site-header { padding: 12px 16px; }
+        .brand-copy small, .nav-cta { display: none; }
+        .hero { min-height: auto; padding: 116px 16px 50px; }
+        h1 { font-size: 44px; }
+        h2 { font-size: 34px; }
+        .hero-metrics, .logos-band, .steps, .task-list, .feature-grid { grid-template-columns: 1fr; }
+        .section { padding: 66px 16px; }
+        .assistant-card p { font-size: 19px; }
+        .console-grid { grid-template-columns: 1fr; }
+        .value-result, .calculator-notes { grid-template-columns: 1fr; }
+        .value-result { display: grid; }
+        .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+        .footer-bottom { flex-direction: column; text-align: center; }
+        .footer-tagline { max-width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="MacSoft home">
+        <span class="brand-mark">
+          <img src="MacSoft_logo.png" alt="MacSoft Logo" onerror="this.style.display='none';this.parentElement.querySelector('.brand-mark-text').style.display='flex';" />
+          <span class="brand-mark-text" style="display:none;">MS</span>
+        </span>
+        <span class="brand-copy">
+          <strong>MacSoft</strong>
+          <small>AI for AutoCount</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#agent">Agent</a>
+        <a href="#workflow">How it works</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#improvements">Improvements</a>
+        <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Book Demo</a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-bg" aria-hidden="true">
+          <div class="data-stream stream-a"></div>
+          <div class="data-stream stream-b"></div>
+          <div class="data-stream stream-c"></div>
+        </div>
+        <div class="hero-content">
+          <p class="eyebrow">MacSoft introduces the next AI agent for AutoCount</p>
+          <h1>Luxury-grade automation for everyday SME accounting.</h1>
+          <p class="hero-lead">A smarter AI agent designed for Malaysian small and medium enterprises using AutoCount. Scan receipts, invoices, bills, and claims; the agent reads the data, checks the numbers, and prepares the finance entry automatically.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#workflow">See how it works</a>
+            <a class="button secondary" href="#improvements">What improved</a>
+          </div>
+          <div class="hero-metrics" aria-label="Product highlights">
+            <div><strong>24/7</strong><span>finance assistant</span></div>
+            <div><strong>5x</strong><span>faster data lookup</span></div>
+            <div><strong>RM</strong><span>cashflow aware</span></div>
+          </div>
+        </div>
+
+        <aside class="agent-console" id="agent" aria-label="AI agent preview">
+          <div class="console-top">
+            <span class="status-dot"></span>
+            <span>MacSoft Agent Live</span>
+            <button class="icon-button" type="button" aria-label="Refresh demo" id="refreshDemo">↻</button>
+          </div>
+          <div class="assistant-card">
+            <span class="assistant-label">Scan to AutoCount</span>
+            <p id="demoQuestion">I scanned 38 receipts. Can you prepare the expenses for review?</p>
+          </div>
+          <div class="agent-response">
+            <div class="response-line"></div>
+            <div class="response-line short"></div>
+            <p id="demoAnswer">I extracted merchant names, dates, SST, totals, and payment methods. The expenses are grouped by category and ready for approval before posting into AutoCount.</p>
+          </div>
+
+          <div class="console-grid">
+            <div><span>Receivables</span><strong>RM 186.4k</strong></div>
+            <div><span>Stock Risk</span><strong>8 SKUs</strong></div>
+            <div><span>Tasks Done</span><strong>142</strong></div>
+            <div><span>Accuracy</span><strong>99.2%</strong></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="logos-band" aria-label="Business areas supported">
+        <span>Accounting</span><span>Inventory</span><span>Sales</span>
+        <span>Purchasing</span><span>Payroll</span><span>Management Reports</span>
+      </section>
+
+      <!-- ===== INTRO SECTION WITH REAL-TIME PULSE ===== -->
+      <section class="section intro-section">
+        <div class="section-copy">
+          <p class="eyebrow">Built for MacSoft customers</p>
+          <h2>An AI teammate that understands AutoCount, not a generic chatbot.</h2>
+          <p>The new MacSoft AI Agent helps owners, accountants, and operation teams ask business questions in normal language, scan receipts and invoices, complete AutoCount finance tasks faster, and spot issues before they become expensive.</p>
+        </div>
+        <div class="insight-panel" id="pulsePanel">
+          <div class="panel-header">
+            <span>Today's business pulse</span>
+            <strong id="pulseTime">08:45 AM</strong>
+          </div>
+          <div class="pulse-row" id="pulseCash">
+            <span>Cash collection priority</span>
+            <strong class="status-badge high">High</strong>
+          </div>
+          <div class="pulse-row" id="pulseSupplier">
+            <span>Supplier payment pressure</span>
+            <strong class="status-badge medium">Medium</strong>
+          </div>
+          <div class="pulse-row" id="pulseInventory">
+            <span>Inventory reorder warning</span>
+            <strong class="status-badge action">Action needed</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section calculator-section" id="calculator">
+        <div class="calculator-copy">
+          <p class="eyebrow">SME value calculator</p>
+          <h2>Estimate time and finance admin cost saved every month.</h2>
+          <p>Move the sliders to model how much repetitive receipt entry, invoice checking, and finance admin work the MacSoft AI Agent can remove from your team.</p>
+        </div>
+        <div class="calculator-card" aria-label="SME value calculator">
+          <label class="range-field">
+            <span>Receipts, bills, and claims per month</span>
+            <output id="receiptOutput">380</output>
+            <input id="receiptSlider" type="range" min="50" max="2000" value="380" step="10" />
+          </label>
+          <label class="range-field">
+            <span>Minutes spent per document today</span>
+            <output id="minuteOutput">4</output>
+            <input id="minuteSlider" type="range" min="1" max="12" value="4" step="1" />
+          </label>
+          <label class="range-field">
+            <span>Average staff cost per hour (RM)</span>
+            <output id="costOutput">28</output>
+            <input id="costSlider" type="range" min="12" max="120" value="28" step="1" />
+          </label>
+          <div class="value-result">
+            <span>Estimated monthly value</span>
+            <strong id="valueOutput">RM 567</strong>
+          </div>
+          <div class="calculator-notes">
+            <span><strong id="hoursOutput">20.3</strong> hours saved</span>
+            <span><strong id="accuracyOutput">95%</strong> auto-extraction target</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section workflow" id="workflow">
+        <div class="section-heading">
+          <p class="eyebrow">Teach your team in minutes</p>
+          <h2>How scan-to-AutoCount finance automation works</h2>
+        </div>
+        <div class="steps">
+          <article class="step-card active" data-step="0"><span>01</span><h3>Scan or upload documents</h3><p>Users scan receipts, supplier invoices, bills, claims, or statements from phone, scanner, email, or shared folders.</p></article>
+          <article class="step-card" data-step="1"><span>02</span><h3>AI reads the finance data</h3><p>It extracts supplier, date, invoice number, SST, total amount, category, project, and payment method.</p></article>
+          <article class="step-card" data-step="2"><span>03</span><h3>Check and match records</h3><p>The agent checks duplicates, matches suppliers, suggests account codes, and flags unclear or unusual amounts.</p></article>
+          <article class="step-card" data-step="3"><span>04</span><h3>Approve before posting</h3><p>Finance users review the prepared entry before it is posted into AutoCount, keeping control and audit history.</p></article>
+        </div>
+        <div class="workflow-stage">
+          <div class="workflow-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="workflow-output">
+            <span id="stepLabel">Step 01</span>
+            <h3 id="stepTitle">Scan or upload documents</h3>
+            <p id="stepText">Upload a receipt photo, PDF invoice, or scanned bill. The agent begins reading the document immediately and prepares the data for AutoCount.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section improvements" id="improvements">
+        <div class="section-heading">
+          <p class="eyebrow">Similar spirit, stronger SME execution</p>
+          <h2>What MacSoft improves from the previous agent concept</h2>
+        </div>
+        <div class="comparison">
+          <div class="compare-col muted"><h3>Previous AI Agent</h3><ul>
+            <li>Good conversation, limited receipt and accounting workflow depth</li>
+            <li>General answers that still require manual data entry</li>
+            <li>Less visibility into approval and audit trails</li>
+            <li>Reactive support after the user asks</li>
+          </ul></div>
+          <div class="compare-col premium"><h3>MacSoft AI Agent</h3><ul>
+            <li>Scan receipts and invoices, then prepare AutoCount entries automatically</li>
+            <li>Extracts numbers with source context before users approve posting</li>
+            <li>Approval gates, permission control, and clean activity history</li>
+            <li>Proactive alerts for cashflow, overdue payment, and inventory risk</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="section use-cases">
+        <div class="section-heading">
+          <p class="eyebrow">Real SME work</p>
+          <h2>Choose a department and see what the agent can do</h2>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Use cases">
+          <button class="tab active" type="button" data-tab="finance">Finance</button>
+          <button class="tab" type="button" data-tab="inventory">Inventory</button>
+          <button class="tab" type="button" data-tab="sales">Sales</button>
+          <button class="tab" type="button" data-tab="management">Management</button>
+        </div>
+        <div class="tab-panel" id="tabPanel">
+          <h3>Finance team</h3>
+          <p>Auto-detect overdue invoices, draft payment reminders, explain cashflow movement, and prepare monthly closing checklists.</p>
+          <div class="task-list"><span>Debtor aging summary</span><span>Payment reminder drafts</span><span>Expense anomaly checks</span></div>
+        </div>
+      </section>
+
+      <section class="section feature-section" id="features">
+        <div class="section-heading">
+          <p class="eyebrow">High-class features</p>
+          <h2>Designed for speed, trust, and daily business confidence</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><span class="feature-icon">01</span><h3>AutoCount command center</h3><p>Search invoices, customers, suppliers, inventory, and reports through one elegant assistant interface.</p></article>
+          <article class="feature-card"><span class="feature-icon">02</span><h3>Document intelligence</h3><p>Read purchase orders, invoices, receipts, and statements, then extract the fields needed for AutoCount entry.</p></article>
+          <article class="feature-card"><span class="feature-icon">03</span><h3>Proactive business alerts</h3><p>Warn users about overdue accounts, stock shortage, margin drops, unusual expenses, and tax deadlines.</p></article>
+          <article class="feature-card"><span class="feature-icon">04</span><h3>Approval-first automation</h3><p>Every sensitive action can require human confirmation, preserving control while reducing repetitive work.</p></article>
+          <article class="feature-card"><span class="feature-icon">05</span><h3>Multilingual support</h3><p>Support English, Bahasa Malaysia, and Chinese prompts for teams that work across languages.</p></article>
+          <article class="feature-card"><span class="feature-icon">06</span><h3>Executive reporting</h3><p>Turn AutoCount data into clear daily, weekly, and monthly reports for owners and managers.</p></article>
+        </div>
+      </section>
+
+      <section class="section cta-section" id="contact">
+        <div>
+          <p class="eyebrow">Bring premium AI into your operation</p>
+          <h2>Let MacSoft transform AutoCount into a smarter business assistant.</h2>
+          <p>Use this introduction website to present the product, explain the upgrade, and invite SME owners to request a demo.</p>
+        </div>
+        <form class="contact-form">
+          <label>Company name<input type="text" placeholder="Your company" /></label>
+          <label>Work email<input type="email" placeholder="name@company.com" /></label>
+          <label>AutoCount module
+            <select>
+              <option>Accounting</option><option>Inventory</option>
+              <option>Sales and invoicing</option><option>Full SME operation</option>
+            </select>
+          </label>
+          <button class="button primary" type="button">Request Demo</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">
+            <span class="brand-mark">
+              <img src="MacSoft_logo.png" alt="MacSoft Logo" onerror="this.style.display='none';this.parentElement.querySelector('.brand-mark-text').style.display='flex';" />
+              <span class="brand-mark-text" style="display:none;">MS</span>
+            </span>
+            <span class="footer-brand-text">
+              MacSoft
+              <small>AI for AutoCount</small>
+            </span>
+          </div>
+          <p class="footer-tagline">
+            Providing modern optical automatic count, integrated contractor compare dashboards, and secure spreadsheet data synchronization services for <strong>Malaysian commercial accounts</strong>.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">📍 Registered Office</div>
+          <div class="footer-address">
+            <span class="addr-icon">🏢</span>
+            <strong>GPIS SOLUTIONS</strong><br />
+            NO.67A, JALAN PULAI 21,<br />
+            TAMAN PULAI UTAMA,<br />
+            81300 SKUDAI, JOHOR, Malaysia
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-heading">Quick Links</div>
+          <div class="footer-links">
+            <a href="#agent"><span class="arrow">→</span> AI Agent</a>
+            <a href="#workflow"><span class="arrow">→</span> How It Works</a>
+            <a href="#calculator"><span class="arrow">→</span> Value Calculator</a>
+            <a href="#improvements"><span class="arrow">→</span> Improvements</a>
+            <a href="#features"><span class="arrow">→</span> Features</a>
+            <a href="#contact"><span class="arrow">→</span> Contact Us</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>
+          © 2026 <strong>GPIS SOLUTIONS</strong>. All rights reserved.
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      // ===== DEMO ROTATION =====
+      const demoItems = [
+        { question: "I scanned 38 receipts. Can you prepare the expenses for review?", answer: "I extracted merchant names, dates, SST, totals, and payment methods. The expenses are grouped by category and ready for approval before posting into AutoCount." },
+        { question: "This supplier invoice is a PDF. Can you check and create the entry?", answer: "The invoice total is RM7,840 with SST included. I matched the supplier, suggested the purchase account code, and flagged one line item for review." },
+        { question: "Which receipts are missing tax details this month?", answer: "I found 9 receipts without SST registration numbers and 3 duplicate uploads. I grouped them for the finance team before month-end closing." },
+        { question: "Can you summarise last month's spending by department?", answer: "I've prepared a breakdown: Operations 42%, Sales 28%, Admin 18%, R&D 12%. Total RM186.4k with 4 suppliers flagged for review." },
+        { question: "This purchase order seems high. Can you cross-check with market rates?", answer: "Compared to last 3 months, this supplier is 8% above average for similar SKUs. I've flagged for negotiation and attached a price comparison." },
+      ];
+      let demoIndex = 0;
+      const questionEl = document.getElementById("demoQuestion");
+      const answerEl = document.getElementById("demoAnswer");
+      function updateDemo() {
+        demoIndex = (demoIndex + 1) % demoItems.length;
+        questionEl.style.opacity = "0"; answerEl.style.opacity = "0";
+        setTimeout(() => {
+          questionEl.textContent = demoItems[demoIndex].question;
+          answerEl.textContent = demoItems[demoIndex].answer;
+          questionEl.style.opacity = "1"; answerEl.style.opacity = "1";
+        }, 180);
+      }
+      document.getElementById("refreshDemo").addEventListener("click", updateDemo);
+      setInterval(updateDemo, 4200);
+
+      // ===== CALCULATOR =====
+      const receiptSlider = document.getElementById("receiptSlider");
+      const minuteSlider = document.getElementById("minuteSlider");
+      const costSlider = document.getElementById("costSlider");
+      function formatCurrency(v) { return new Intl.NumberFormat("en-MY",{style:"currency",currency:"MYR",maximumFractionDigits:0}).format(v).replace("MYR","RM"); }
+      function updateCalculator() {
+        const r = +receiptSlider.value, m = +minuteSlider.value, c = +costSlider.value;
+        const auto = 0.82, acc = Math.min(98, Math.round(88 + r/220));
+        const hrs = (r * m * auto) / 60;
+        document.getElementById("receiptOutput").textContent = r.toLocaleString("en-MY");
+        document.getElementById("minuteOutput").textContent = m;
+        document.getElementById("costOutput").textContent = c;
+        document.getElementById("hoursOutput").textContent = hrs.toFixed(1);
+        document.getElementById("accuracyOutput").textContent = acc + "%";
+        document.getElementById("valueOutput").textContent = formatCurrency(hrs * c);
+      }
+      [receiptSlider,minuteSlider,costSlider].forEach(s => s.addEventListener("input",updateCalculator));
+      updateCalculator();
+
+      // ===== WORKFLOW STEPS =====
+      const workflowSteps = [
+        { label:"Step 01", title:"Scan or upload documents", text:"Upload a receipt photo, PDF invoice, or scanned bill. The agent begins reading the document immediately and prepares the data for AutoCount." },
+        { label:"Step 02", title:"AI reads the finance data", text:"It extracts supplier, date, invoice number, SST, total amount, category, project, and payment method from the document." },
+        { label:"Step 03", title:"Check and match records", text:"The agent checks duplicates, matches suppliers, suggests account codes, and flags unclear or unusual amounts." },
+        { label:"Step 04", title:"Approve before posting", text:"Finance users review the prepared entry before it is posted into AutoCount, keeping control and audit history." },
+      ];
+      document.querySelectorAll(".step-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const s = workflowSteps[+card.dataset.step];
+          document.querySelectorAll(".step-card").forEach(c => c.classList.remove("active"));
+          card.classList.add("active");
+          document.getElementById("stepLabel").textContent = s.label;
+          document.getElementById("stepTitle").textContent = s.title;
+          document.getElementById("stepText").textContent = s.text;
+        });
+      });
+
+      // ===== USE CASE TABS =====
+      const useCases = {
+        finance: { title:"Finance team", text:"Scan receipts, read supplier invoices, prepare expense entries, detect duplicates, explain cashflow movement, and support monthly closing.", tasks:["Receipt auto-entry","Supplier invoice checking","Expense anomaly checks"] },
+        inventory: { title:"Inventory team", text:"Monitor fast-moving products, identify dead stock, suggest reorder timing, and connect stock risk with sales demand.", tasks:["Reorder suggestions","Dead stock review","Supplier price comparison"] },
+        sales: { title:"Sales team", text:"Summarize customer buying patterns, prepare quotation notes, and alert teams when credit limits or overdue balances need attention.", tasks:["Customer history brief","Quotation assistant","Credit risk warning"] },
+        management: { title:"Management team", text:"Turn AutoCount data into clear business summaries so owners can see profit, cashflow, and operational risks at a glance.", tasks:["Daily owner briefing","Profit movement","Risk dashboard"] },
+      };
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          const c = useCases[tab.dataset.tab];
+          document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          document.getElementById("tabPanel").innerHTML = `<h3>${c.title}</h3><p>${c.text}</p><div class="task-list">${c.tasks.map(t=>`<span>${t}</span>`).join("")}</div>`;
+        });
+      });
+
+      // ===== SCROLL REVEAL =====
+      const revealEls = document.querySelectorAll(".section-heading,.step-card,.feature-card,.compare-col,.insight-panel,.tab-panel,.calculator-card");
+      const obs = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add("is-visible"); }); }, { threshold: 0.14 });
+      revealEls.forEach(el => { el.classList.add("reveal"); obs.observe(el); });
+
+      // ===== REAL-TIME CLOCK & DYNAMIC PULSE =====
+      const pulseTime = document.getElementById("pulseTime");
+      const pulseCash = document.getElementById("pulseCash").querySelector("strong");
+      const pulseSupplier = document.getElementById("pulseSupplier").querySelector("strong");
+      const pulseInventory = document.getElementById("pulseInventory").querySelector("strong");
+
+      // Status options
+      const cashStatuses = [
+        { label: "High", class: "high" },
+        { label: "Medium", class: "medium" },
+        { label: "Low", class: "low" }
+      ];
+      const supplierStatuses = [
+        { label: "High", class: "high" },
+        { label: "Medium", class: "medium" },
+        { label: "Low", class: "low" }
+      ];
+      const inventoryStatuses = [
+        { label: "Action needed", class: "action" },
+        { label: "Review", class: "medium" },
+        { label: "Stable", class: "low" }
+      ];
+
+      function updateClockAndPulse() {
+        // Update time
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        pulseTime.textContent = `${hours}:${minutes}`;
+
+        // Update pulse statuses randomly
+        const cash = cashStatuses[Math.floor(Math.random() * cashStatuses.length)];
+        const supplier = supplierStatuses[Math.floor(Math.random() * supplierStatuses.length)];
+        const inventory = inventoryStatuses[Math.floor(Math.random() * inventoryStatuses.length)];
+
+        pulseCash.textContent = cash.label;
+        pulseCash.className = "status-badge " + cash.class;
+
+        pulseSupplier.textContent = supplier.label;
+        pulseSupplier.className = "status-badge " + supplier.class;
+
+        pulseInventory.textContent = inventory.label;
+        pulseInventory.className = "status-badge " + inventory.class;
+      }
+
+      // Initial update
+      updateClockAndPulse();
+
+      // Update every 10 seconds (pulse changes) and every minute (time)
+      setInterval(updateClockAndPulse, 10000);
+
+      // Also update time every minute to keep it precise
+      setInterval(() => {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        pulseTime.textContent = `${hours}:${minutes}`;
+      }, 60000);
+    </script>
+  </body>
+</html>
